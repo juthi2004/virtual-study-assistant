@@ -1,0 +1,37 @@
+.cr-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: 20px;
+    
+}
+
+.cr-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.cr-card:hover {
+    transform: translateY(-5px);
+}
+
+.cr-card h3 {
+    margin-bottom: 10px;
+}
+
+.cr-card button {
+    background: #4CAF50;
+    border: none;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cr-card button:hover {
+    background: #388E3C;
+}

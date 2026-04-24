@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Virtual Study Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/cr_panel.css">
+    <link rel="stylesheet" href="/pdf.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+<body>
+    <div class="dashboard-wrapper">
+       <!-- <div th:if="${status == 'PENDING'}" class="pending-banner">
+    ⏳ Your account is waiting for CR approval. 
+    You can use private features, but batch resources are locked.
+</div> -->
+        <nav class="sidebar">
+            <h2>Study Assistant Dashboard</h2>
+            
+            <ul>
+                <li class="nav-title"> My Space</li>
+                <li><a href="javascript:void(0)" onclick="showSection('routine')"> Study Routine</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('progress')"> Progress Tracker</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('notesContainer')"> Smart Notes</a></li>
+                
+                 <li class="nav-title"> Batch</li>
+                <li><a href="javascript:void(0)" onclick="showSection('notices')"> Notices</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('assignments')"> Assignments</a></li>
+                <li><a href="javascript:void(0)" onclick="showSection('pdf-section')"> PDFs</a></li>
+                <li th:if="${role == 'cr'}"><a href="javascript:void(0)" onclick="showSection('cr-panel')"> CR Panel</a></li>
+                <li class="nav-title"> Account </li>
+                <li><a href="javascript:void(0)" onclick="showSection('profile')"> Profile</a></li>
+                <li><a href="#" onclick="logout()"> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header>
+                <h1 id="welcomeText">Welcome, Student!</h1>
+            </header>
+<!-- 🔄 Batch Change Request 
+<div class="batch-change-box">
+    <h3>🔄 Request Batch Change</h3>
+
+    <form action="/request-batch-change" method="post">
+       <select name="dept" onchange="generateBatch()" id="dept" required>
+    <option value="">Select Dept</option>
+    <option value="CSE">CSE</option>
+    <option value="EEE">EEE</option>
+     <option value="ME">ME</option>
+     <option value="ICT">ICT</option>
+    <option value="TE">TE</option>
+   <option value="CPS">CPS</option>
+    <option value="BGE">BGE</option>
+    <option value="BMB">BMB</option>
+    <option value="CHE">CHE</option>
+    <option value="ECO">ECO</option>
+</select>
+
+<select name="batch" id="batch" required>
+    <option value="">Select Batch</option>
+</select>
+
+        <button type="submit">Request</button>
+    </form>
+</div>-->
+<section id="profile" class="content-section">
+    <h2>⚙ Account Settings</h2>
+
+    <div class="profile-card">
+        <p><strong>Current Batch:</strong><span th:text="${user != null ? user.batch : ''}"></span></p>
+ <div th:if="${role == 'student'}">
+            <h3> Request Batch Change</h3>
+        <form action="/request-batch-change" method="post">
+             <select name="dept" onchange="generateBatch()" id="dept"  required>
+    <option value="">Select Dept</option>
+    <option value="CSE">CSE</option>
+    <option value="EEE">EEE</option>
+     <option value="ME">ME</option>
+     <option value="ICT">ICT</option>
+    <option value="TE">TE</option>
+   <option value="CPS">CPS</option>
+    <option value="BGE">BGE</option>
+    <option value="BMB">BMB</option>
+    <option value="CHE">CHE</option>
+    <option value="ECO">ECO</option>
+    <option value="Math">Math</option>
+</select>
+
+<select name="batch" id="batch" required>
+    <option value="">Select Batch</option>
+</select>
+<p th:if="${user != null and user.status == 'PENDING'}" style="color: orange;">
+     You already have a pending request
+</p>
+            <button type="submit" class="btn">Request</button>
+        </form>
+        </div>
+        <div th:if="${role == 'cr'}">
+            <p> As a CR, you manage your batch.</p>
+        </div>
+    </div>
+
+</section>
+             <section id="routine" class="content-section ">
+                <h3>Create Study Routine</h3>
+                 <form action="/add-task" method="POST">
+                <div class="input-group" >
+                <input type="text" name="title" placeholder="Course Title" required>
+                 <input type="text" name="description" placeholder="Topic">
+                    <input type="date" name="taskDate" required>
+                     <input type="time" name="taskTime" required>
+                    <button type="submit" class="btn">Add Task</button>
+                    </div>
+                    </form>
+
+
+                <div id="routineDisplay">
+                    <h3>Active Study Routine</h3>
+                    <table class="routine-table">
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${routines}">
+                                <td th:text="${r.title}"></td>
+                                <td th:text="${r.taskDate}"></td>
+                                <td th:text="${r.taskTime}"></td>
+                                <td>
+                                    <span th:class="${r.status == 'Completed' ? 'status-badge status-completed' : 'status-badge status-pending'}"
+                                          th:text="${r.status}"></span>
+                                </td>
+                                <td class="action-links">
+                                    <a th:if="${r.status == 'Pending'}" 
+                                       th:href="@{'/complete-task/' + ${r.taskId}}" 
+                                       class="done-link">✔ Done</a>
+                                    <a th:href="@{'/delete-task/' + ${r.taskId}}" 
+                                       class="delete-link">Delete</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="progress" class="content-section progress-body">
+                <div class="top-stats">
+                    <div class="stat-card-Active">Active Task <br> <span th:text="${pending}">0</span></div>
+                    <div class="stat-card-Complete">Completed <br> <span th:text="${completed}">0</span></div>
+                    <div class="stat-card-Deadline">Deadline Task <br> <span th:text="${deadlineCount}">0</span></div>
+                </div>
+
+                <div class="main-dashboard-grid">
+                    <div class="chart-container-box">
+                        <div class="canvas-wrapper">
+                           <div class="chart-legend-container">
+    <div class="legend-item">
+        <span class="legend-dot dot-completed"></span>
+        <span class="legend-text">Completed</span>
+    </div>
+    <div class="legend-item">
+        <span class="legend-dot dot-pending"></span>
+        <span class="legend-text">Pending</span>
+    </div>
+</div>
+
+<canvas id="myPieChart"></canvas>
+                          
+                        </div>
+                        <div class="subject-list-wrapper">
+                            <ul class="subject-analysis-list">
+        <li th:each="entry : ${subjectStats}">
+            <span class="subj-name" th:text="${entry.key}">Subject</span>: 
+            <span class="subj-perc" th:text="${entry.value} + '%'">0%</span>
+        </li>
+    </ul>
+                        </div>
+                    </div>
+
+                    <div class="deadline-card">
+    <h3>Upcoming Deadlines</h3>
+    <hr>
+    <div th:if="${#lists.isEmpty(deadlineTasks)}">
+        <p>No urgent tasks!</p>
+    </div>
+    <ul class="deadline-list">
+    <li th:each="task : ${deadlineTasks}" class="deadline-item">
+        <strong class="deadline-title" th:text="${task.title}">Task Title</strong> <br>
+        <small class="deadline-date">Date: <span th:text="${task.taskDate}">2026-01-27</span></small>
+    </li>
+</ul>
+</div>
+                    
+                    <div class="bar-container">
+                        <canvas id="myBarChart"></canvas>
+                    </div>
+
+                    <div class="latest-activity-card">
+    <h3>Latest Activity</h3>
+
+    <div th:if="${#lists.isEmpty(latestActivities)}">
+        <p>No activity in the last 2 days.</p>
+    </div>
+    <ul class="activity-list">
+        <li th:each="activity : ${latestActivities}" class="activity-item">
+            <span class="activity-title" th:text="${activity.title}">Task Title</span>
+            <span class="activity-status">- Completed</span>
+            <br>
+            <small class="activity-date" th:text="${activity.taskDate}">2026-01-28</small>
+        </li>
+    </ul>
+</div>
+                </div>
+            </section>
+
+
+
+            <section id="notesContainer" class="content-section">
+                 <div class="notes-layout">
+
+                 <div class="left-notes">
+                
+            
+                     
+                      
+    <div class="note-card input-card">
+   
+
+        <input type="text" id="noteTitle" placeholder="Enter a title" class="note-title-input">
+         
+       <div id="noteText" contenteditable="true" class="note-textarea" data-placeholder="Enter text..."></div>
+       
+           <!-- Formatting toolbar -->
+<div class="format-toolbar" id="formatToolbar">
+    <button data-format="h1">H1</button>
+    <button data-format="h2">H2</button>
+    <button data-format="normal">Aa</button>
+    <button data-format="bold"><b>B</b></button>
+    <button data-format="italic"><i>I</i></button>
+    <button data-format="underline"><u>U</u></button>
+    <button data-format="clear">Tx</button>
+</div>
+<div id="colorMenu" class="color-menu">
+
+<div class="color-option bg-white" data-color="#ffffff" title="White"></div>
+
+<div class="color-option bg-Soft_Blue" data-color="#d0e7ff" title="Soft Blue"></div>
+
+<div class="color-option bg-mint_green" data-color="#d4f8e8" title="Mint Green"></div>
+
+<div class="color-option bg-Peach" data-color="#ffe5d9" title="Peach"></div>
+
+<div class="color-option bg-Lavender" data-color="#f3e5f5" title="Lavender"></div>
+
+<div class="color-option bg-Soft_Yellow" data-color="#fff9c4" title="Soft Yellow"></div>
+
+</div>
+
+      <div class="note-footer">
+            <div class="note-actions">
+                <i class="fas fa-font" id="formatToggle" title="Text formatting"></i>
+                
+    <i class="fas fa-palette" id="colorToggle" title="Change color"></i>
+    <i class="far fa-bell" title="Add reminder"></i>
+    <i class="far fa-image" id="imageToggle" title="Add image"></i>
+    <input type="file" id="imageInput" class="hidden-file-input" accept="image/*">
+
+
+    <i class="fas fa-user-plus" title="Add collaborator"></i>
+    <i class="fas fa-box-archive" title="Archive"></i>
+    <i class="fas fa-ellipsis-v more-toggle" title="More options"></i>
+    <div class="more-menu">
+    <div class="save-pdf-option">Save as PDF</div>
+</div>
+    
+    <i class="fas fa-undo" title="Undo last change"></i>
+    <i class="fas fa-redo" title="Redo last change"></i>
+            </div>
+            <button onclick="addNote()" class="create-btn">Create</button>
+        </div>
+    </div>
+  
+              <div id="notesList" class="notes-grid">
+            </div>        
+ 
+    
+       
+    </div>
+    
+ <div class="right-sidebar">
+    <i class="fas fa-filter" id="filterIcon" title="Title Filter"></i>
+
+<select id="titleFilter">
+<option value="all">All</option>
+</select>
+           <h3>Saved Notes</h3>
+    <div id="pdfList"></div>
+        </div>
+
+            </section>
+            <div id="noteModal" class="modal">
+
+    <div class="modal-content">
+
+        <button class="back-btn" onclick="closeNote()">← Back</button>
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalBody"></div>
+
+        <p id="modalDate"></p>
+
+    </div>
+
+</div>
+<div id="pdfViewerModal" class="modal">
+  <div class="modal-content pdf-modal-content">
+    <button onclick="closePdfViewer()">← Back</button>
+
+    <iframe id="pdfFrame"></iframe>
+  </div>
+</div>
+
+    <section id="cr-panel" class="content-section" th:if="${role == 'cr'}">
+         <h2>CR Panel</h2>
+
+    <div class="cr-grid">
+
+        <div class="cr-card">
+            <h3>Add Notice</h3>
+            <p>Post important class announcements.</p>
+            <button onclick="showSection('add-notice')">Open</button>
+        </div>
+
+        <div class="cr-card">
+            <h3>Upload Assignment</h3>
+            <p>Share assignments with classmates.</p>
+            <button onclick="showSection('add-assignment')">Open</button>
+        </div>
+
+        <div class="cr-card">
+    <h3>Class PDFs Library</h3>
+    <p>Upload class related PDF files.</p>
+    <button onclick="showSection('add-pdf')">Open</button>
+</div>
+<div class="cr-approval-card">
+
+    <h3> Pending Student Approvals</h3>
+
+    <table>
+        <tr>
+            <th>Username</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="student : ${pendingStudents}">
+            <td th:text="${student.username}"></td>
+
+            <td>
+                <form th:action="@{'/cr/approve/' + ${student.id}}" method="post">
+                    <button type="submit">Approve</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(pendingStudents)}">
+        No pending students
+    </p>
+
+</div>
+
+    </div>
+    </section>
+    <section id="add-notice" class="content-section">
+
+      <div class="notice-container">
+
+        <h2> Add New Notice</h2>
+
+        <form action="/cr/add-notice" method="post" class="notice-form">
+
+            <div class="form-group">
+                <label>Notice Title</label>
+                <input type="text" name="title" placeholder="Enter notice title" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Write notice details"></textarea>
+            </div>
+              <input type="hidden" name="batch" id="noticeBatch">
+            <button type="submit" class="notice-btn">
+                Post Notice
+            </button>
+
+        </form>
+
+    </div>
+
+    </section>
+    <section id="add-assignment" class="content-section">
+
+<div class="assignment-container">
+
+<h2> Upload Assignment</h2>
+
+<form action="/cr/add-assignment" method="post" enctype="multipart/form-data">
+
+<div class="form-group">
+<label>Assignment Title</label>
+<input type="text" name="title" required>
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<textarea name="description"></textarea>
+</div>
+<div class="form-group">
+<label>Upload Image</label>
+<input type="file" name="image" accept="image/*">
+</div>
+<input type="hidden" name="batch" id="assignmentBatch">
+<button type="submit" class="assignment-btn">
+Upload Assignment
+</button>
+
+</form>
+
+</div>
+
+    </section>
+    <section id="add-pdf" class="content-section">
+
+        <div class="pdf-container">
+
+        <h2>Upload Class PDF</h2>
+
+<form th:action="@{/cr/upload-pdf}" method="post" enctype="multipart/form-data"onsubmit="alert('FORM SUBMITTED')">
+
+<div class="form-group">
+<label>PDF Title</label>
+<input type="text" name="title" required>
+</div>
+
+<div class="form-group">
+<label>Select PDF</label>
+<input type="file" name="pdfFile" accept=".pdf" required>
+</div>
+<input type="hidden" name="batch" id="pdfBatch">
+<button type="submit" class="pdf-btn">Upload PDF</button>
+
+</form>
+
+</div>
+
+    </section>
+    
+    
+<section id="notices" class="content-section" >
+ <div th:if="${status == 'PENDING'}" class="pending-banner">
+     Your account is waiting for CR approval. 
+    You can use private features, but batch resources are locked.
+</div>
+    <h2> Notices</h2>
+
+    <div th:if="${status == 'APPROVED'}" class="card-container">
+
+        <div class="notice-card" th:each="n : ${notices}">
+            <h3 th:text="${n.title}"></h3>
+            <p th:text="${n.description}"></p>
+             <small th:text="${#temporals.format(n.createdAt, 'dd MMM yyyy HH:mm')}"></small>
+
+        </div>
+
+    </div>
+
+</section>
+<section id="assignments" class="content-section" >
+<div th:if="${status == 'PENDING'}" class="pending-banner">
+     Your account is waiting for CR approval. 
+    You can use private features, but batch resources are locked.
+</div>
+    <h2> Assignments</h2>
+
+    <div th:if="${status == 'APPROVED'}" class="card-container">
+
+        <div class="assignment-card" th:each="a : ${assignments}">
+            <h3 th:text="${a.title}"></h3>
+            <p th:text="${a.description}"></p>
+            <img th:if="${a.image != null}" th:src="@{'/uploads/' + ${a.image}}" width="300">
+            
+        </div>
+
+    </div>
+<p th:if="${#lists.isEmpty(assignments)}">No assignments available</p>
+
+
+</section>
+<section id="pdf-section" class="content-section" >
+<div th:if="${status == 'PENDING'}" class="pending-banner">
+     Your account is waiting for CR approval. 
+    You can use private features, but batch resources are locked.
+</div>
+    <h2> Class PDF Library</h2>
+
+    <div th:if="${status == 'APPROVED'}" class="card-container">
+
+        <div class="pdf-card" th:each="p : ${pdfList}">
+
+            <h3 th:text="${p.title}"></h3>
+
+            <a class="download-btn"
+               th:href="@{'/uploads/pdfs/' + ${p.fileName}}"
+               download>
+               ⬇ Download PDF
+            </a>
+
+        </div>
+
+    </div>
+
+    <p th:if="${#lists.isEmpty(pdfList)}">No PDFs available</p>
+
+</section>
+
+
+        </main>
+    </div>
+    
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    // 
+    window.comp = /*[[${completed}]]*/ 0;
+window.pend = /*[[${pending}]]*/ 0;
+window.perc = /*[[${percent}]]*/ 0;
+window.totalProgress =/* [[${progressPercent}]]*/ 0;
+window.subjectData = /*[[${subjectStats}]]*/ {};
+
+    // 
+   
+    /*]]>*/
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script src="/script.js"></script> 
+</body>
+</html>

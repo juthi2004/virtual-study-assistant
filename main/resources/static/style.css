@@ -1,0 +1,1287 @@
+
+.login-body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb, #ff6ec4);
+     margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.login-card {
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    width: 350px;
+
+    text-align: center;
+
+}
+
+
+.login-card input[type="text"], 
+.login-card input[type="password"] {
+    width: 90%;
+
+    padding: 12px;
+
+    margin: 10px 0;
+ 
+    border: 1px solid #ddd;
+
+    border-radius: 5px;
+}
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.form-group-register {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group-register label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+
+.register-body {
+    height: 100vh;
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb, #ff6ec4);
+     margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.register-card {
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+    width: 350px;
+
+    text-align: center;
+
+}
+.register-card input[type="text"], 
+.register-card input[type="password"] {
+    width: 90%;
+
+    padding: 12px;
+
+    margin: 10px 0;
+ background-color:#dbeafe ;
+    border: 1px solid #ddd;
+
+    border-radius: 5px;
+}
+/*,#eef2ff,#dbeafe*/
+.register-card select {
+    width: 35%;
+
+    padding: 8px;
+
+    margin: 10px 0;
+    background-color:#dbeafe ;
+    border: 1px solid #ddd;
+
+    border-radius: 5px;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top:20px;
+}
+
+/* General Reset */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Layout Structure */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh; 
+    width: 100%;
+}
+.nav-title {
+    font-weight: bold;
+    font-size: large;
+    margin-top: 10px;
+    color: white;
+    pointer-events: none; /* clickable না */
+    margin-left:10px;
+    
+}
+
+.navbar ul {
+    list-style: none;
+}
+
+.navbar li {
+    padding: 10px 15px;
+}
+.sidebar {
+    width: 250px;
+     background: linear-gradient(135deg, #6441e1, #6ea3ff);
+    color: white;
+    position: fixed;
+    height: 100%;
+    z-index: 100;
+}
+.dashboard{
+    font-weight:bold;
+}
+
+.sidebar h2 {
+   /* text-align: center;*/
+    padding: 20px 0;
+    font-size: 22px;
+    padding-left:20px;
+}
+
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar ul li a { 
+    color: white; 
+    text-decoration: none; 
+    display: block; 
+    padding: 15px 20px; 
+    transition: 0.3s; 
+    margin-left: 15px;
+}
+.sidebar ul li a:hover { background: rgba(255,255,255,0.3);}
+
+
+.batch-change-box {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.cr-approval-card {
+    background: #eef6ff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+.pending-banner{
+background-color: #fff9c4; 
+  width: calc(100% - 270px);
+height:30px;
+ border-radius: 8px;
+   text-align: center;
+   padding:15px;
+}
+.content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 30px;
+    width: calc(100% - 250px);
+    background-color: #f4f7f6;
+    min-height: 100vh;
+}
+
+/* Content Sections Visibility */
+.content-section {
+    display: none;
+   
+}
+
+.active-section {
+    display: block;  /* কেবল যেটিতে ক্লিক করবেন সেটি দেখা যাবে */
+}
+/*.content-section[style*="display: block"] {
+    opacity: 1;
+}
+.active-default {
+    display: block;
+}
+
+/* Routine Section Styling */
+.input-group {
+    display: flex; 
+    gap: 10px; 
+    flex-wrap: wrap; 
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 150px;
+}
+
+.btn {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#routine {
+    display: block; 
+}
+
+/* Routine Table - Externalized from Inline */
+/* Routine table-er layout ebong gray border */
+.routine-table {
+    width: 100%;
+    border-collapse: collapse; /* Border gulo ke eksathe milie dibe */
+    margin-top: 20px;
+    background-color: #fff;;
+}
+
+.routine-table th, .routine-table td {
+    border: 1px solid #ccc; /* Column er majhe gray border */
+    padding: 12px;
+    text-align: left;
+}
+tr:hover {
+    background: #eef4f6;  /* ektu strong but still soft */
+}
+
+.routine-table thead tr {
+    background-color: #7654ee;; /* Header-er background color */
+    color: white;
+}
+
+/* Row gulo jeno ektar niche arekta thikmoto thake */
+.routine-table tbody tr {
+    display: table-row; 
+}
+
+.routine-table td {
+    display: table-cell; /* Column layout dhore rakhar jonno */
+}
+
+.action-links a {
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.done-link { color: green; }
+.delete-link { color: red; }
+
+/* Progress Tracker Layout (Sketch Based) */
+#progress {
+    height: calc(100vh - 100px); 
+    overflow: hidden; /* No scroll for progress page */
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+.progress-body{
+overflow:hidden;
+}
+.top-stats {
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 7px; 
+    height: 10%;
+   
+}
+
+.stat-card-Active {
+    flex: 1;
+      background: linear-gradient(135deg, #84c5e5, #6ec7ff);
+   
+    color:#052607;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-weight: bold;
+}
+.stat-card-Complete {
+    flex: 1;
+    background-color:#7def7d;
+    color:#052607;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-weight: bold;
+}
+.stat-card-Deadline {
+    flex: 1;
+  /*  background-color:rgb(245, 157, 169);*/
+    background-color:rgb(245, 157, 205);
+    color:#052607;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-weight: bold;
+}
+
+.main-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr; /* Left wider for charts */
+    grid-template-rows: 1fr 1fr; 
+    gap: 15px;
+    height: 85%;
+}
+
+/* Card Containers */
+.chart-container-box, .deadline-card, .bar-container, .latest-activity-card {
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow: hidden; /* ভেতরের কন্টেন্ট স্ক্রিন ফাটবে না */
+    
+   
+}
+
+/* Pie Chart Layout */
+.chart-container-box {
+    display: flex;
+    align-items: center;
+}
+.canvas-wrapper { 
+     width: 180px !important;  /* চার্টের চওড়া কতটুকু হবে */
+    height: 180px !important;
+             /* চার্টটিকে মাঝখানে রাখার জন্য */
+            
+    position: relative;
+    align-items: center; 
+padding:15px;}
+.subject-list-wrapper { width: 50%;
+    height: 100%; /* কন্টেইনারের পুরো হাইট নিবে */
+    padding-left:180px;
+    overflow-y: auto;}
+    .subject-list-wrapper::-webkit-scrollbar {
+    width: 5px;
+}
+.subject-list-wrapper::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+.subject-analysis-list { list-style: none; padding: 0; line-height: 2; }
+
+/* Activity and Deadline Lists */
+.activity-card ul {
+    overflow-y: auto;
+    max-height: 100%;
+   
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.status-completed {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-pending {
+    background-color: #f8d7da; /* Adjusted for error prevention */
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Canvas fix to prevent overflow */
+canvas {
+    max-height: 100% !important;
+    max-width: 100% !important;
+}
+
+
+
+/* Deadline Task Card এর স্টাইল */
+.deadline-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.deadline-item {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eeeeee;
+
+   /* background-color:rgb(182, 234, 249);*/
+}
+
+.deadline-item:last-child {
+    border: none; /* শেষের আইটেমের নিচে দাগ থাকবে না */
+}
+
+.deadline-title {
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.deadline-date {
+    color: #e74c3c; /* তারিখটি একটু লালচে দেখাবে যাতে গুরুত্ব বোঝায় */
+    font-weight: 500;
+}
+
+.deadline-card hr{
+display: none;
+}
+
+.deadline-card {
+    /* background: linear-gradient(135deg, #84c5e5, #6ec7ff);
+   background-color:rgb(138, 207, 226);*/
+
+background:#fff;
+   
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    
+    /* ওভারফ্লো কন্ট্রোল */
+    max-height: 400px; /* কার্ডের সর্বোচ্চ উচ্চতা ঠিক করে দিন */
+    overflow-y: auto;  /* টাস্ক বেশি হলে লম্বালম্বি স্ক্রলবার আসবে */
+    overflow-x: hidden; /* আড়াআড়ি স্ক্রলবার বন্ধ রাখবে */
+}
+
+/* স্ক্রলবারটিকে দেখতে আরও সুন্দর করার জন্য (Optional) */
+.deadline-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.deadline-card::-webkit-scrollbar-thumb {
+    background-color: #cccccc;
+    border-radius: 10px;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+   
+}
+
+.activity-item {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-left: 4px solid #2ecc71; /* সবুজাভ বর্ডার যা 'Completed' বোঝায় */
+ /*  background-color:rgb(182, 234, 249);*/
+}
+
+.activity-title {
+    font-weight: bold;
+    color: #333;
+}
+
+.activity-status {
+    color: #27ae60;
+    font-size: 0.9em;
+     font-weight: bold;
+}
+
+.activity-date {
+    color: #7f8c8d;
+}
+
+/* Latest Activity কার্ডের জন্য নির্দিষ্ট হাইট এবং স্ক্রলবার */
+.latest-activity-card {
+      background:#fff;
+    max-height: 400px; /* কার্ডের উচ্চতা ৪৫০ পিক্সেল ফিক্সড থাকবে */
+    overflow-y: auto;  /* কন্টেন্ট বেশি হলে লম্বালম্বি স্ক্রলবার আসবে */
+    overflow-x: hidden; /* আড়াআড়ি স্ক্রল বন্ধ থাকবে */
+    padding-right: 10px; /* স্ক্রলবারের জন্য সামান্য জায়গা রাখা */
+}
+
+/* স্ক্রলবারটিকে আরও সুন্দর ও চিকন করার জন্য */
+.latest-activity-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.latest-activity-card::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+
+.latest-activity-card::-webkit-scrollbar-thumb {
+    background: #ccc; 
+    border-radius: 10px;
+}
+
+.latest-activity-card::-webkit-scrollbar-thumb:hover {
+    background: #888; 
+}
+/* লিজেন্ড কন্টেইনার */
+.chart-legend-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+/* লিজেন্ডের প্রতিটি আইটেম */
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+
+/* কালার সার্কেল */
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot-completed {
+    background-color: #2ecc71;
+}
+
+.dot-pending {
+    background-color: #f3e5f5;
+    border: 1px solid #ddd;
+}
+
+/* লিজেন্ডের টেক্সট */
+.legend-text {
+    margin-left: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+
+
+/*note css*/
+/* গ্রিড কন্টেইনার */
+.notes-grid {
+   display: grid;
+    /* মোবাইলে ১টি কলাম, ট্যাবলেটে ২টি এবং ডেস্কটপে ৩টি কলাম অটোমেটিক হবে */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 10px;
+    width: 100%;
+}
+
+/* প্রতিটি নোট কার্ড */
+.note-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    min-height: 180px; /* সর্বনিম্ন উচ্চতা */
+/*max-height:300px;*/
+   justify-content: space-between;
+   overflow: visible;
+   
+    transition: transform 0.2s;
+    break-inside: avoid; /* কার্ড যেন কলামের মাঝে ফেটে না যায় */
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+}
+
+/* নোটের কালার ভেরিয়েশন */
+.bg-purple { background-color: #d1d8ff; }
+.bg-teal { background-color: #98e2d1; }
+.bg-orange { background-color: #ffc2a1; }
+
+/* ইনপুট কার্ডের বিশেষ স্টাইল */
+.input-card {
+    display: flex;
+    flex-direction: column; /* এলিমেন্টগুলো উপর-নিচে থাকবে */
+    /*padding: 15px;
+    border: 1px solid #ddd;*/
+    grid-column: 1 / -1; /* ইনপুট বক্সটি সবসময় পুরো লাইন জুড়ে থাকবে */
+    margin-bottom: 10px;
+    min-height:fit-content;
+    /*position: relative;*/
+    gap:10px;
+}
+
+/* মোবাইল স্ক্রিনের জন্য অতিরিক্ত চেক (ঐচ্ছিক) */
+@media (max-width: 600px) {
+    .notes-grid {
+        grid-template-columns: 1fr; /* মোবাইলে শুধু ১টি কলাম */
+        padding: 10px;
+    }
+    .note-card {
+        padding: 12px;
+    }
+}
+
+.note-title-input {
+    border: none;
+    font-weight: bold;
+    width: 100%;
+    margin-bottom: 10px;
+    outline: none;
+    background-color: transparent !important;
+}
+.note-textarea:empty:before {
+    content: attr(data-placeholder);
+   
+    cursor: text;
+}
+/*.note-textarea {
+min-height: 100px;
+   display: block;
+    width: 100%;
+    overflow-y: auto;
+    outline: none;
+}*/
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
+}
+
+.back-btn {
+    margin-bottom: 10px;
+}
+.pdf-modal-content {
+    width: 90%;
+    height: 100vh;
+}
+
+#pdfFrame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#pdfViewerContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+
+    background: #334155;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    overflow: auto; /* ⭐ MAIN FIX */
+}
+.full-expand {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+.note-textarea{
+min-height:120px;
+outline:none;
+height :flexible;
+line-height:1.5;
+word-break:break-word;
+  overflow-y: auto;
+}
+.note-textarea img{
+max-width: 250px;
+max-height: 200px;
+display:block;
+margin:10px 0;
+border-radius:6px;
+}
+.create-btn {
+    background: #4154f1;
+    color: white;
+    border: none;
+   pointer-events: auto;
+    font-weight: 600;
+    padding: 8px 24px;
+    border-radius: 4px;
+    z-index: 999 !important;
+    cursor: pointer;
+
+}
+
+/* নোটের নিচের অংশ (Footer) */
+.note-footer {
+    display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:10px;
+position:relative;
+    
+}
+
+/* আইকনগুলোর স্টাইল */
+.note-actions {
+    display: flex;
+    gap: 45px; /* আইকনগুলোর মধ্যকার দূরত্ব */
+    color: #5f6368; /* হালকা গ্রে কালার */
+    cursor: pointer;
+    position: relative;
+}
+
+.note-actions i:hover {
+    color: #000; /* হোভার করলে গাঢ় হবে */
+}
+
+.note-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.note-date {
+    font-size: 0.75rem;
+    color: #70757a;
+    font-weight: 500;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.note-card p {
+    margin: 10px 0;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.4;
+    white-space: pre-wrap; /* ইউজার যেভাবে লিখবে সেভাবেই লাইন ব্রেক থাকবে */
+}
+.note-card h1 { font-size: 1.2rem; margin: 5px 0; }
+.note-card h2 { font-size: 1.1rem; margin: 5px 0; }
+.note-modal {
+    display: none; 
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 255, 255, 0.98); /* Full white background */
+ z-index: 9999;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.back-icon {
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+.note-img{
+max-width:100%;
+height:auto;
+display:inline-block;
+margin:6px 0;
+border-radius:6px;
+vertical-align:middle;
+}
+.note-body-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 4; /* আপনি কয়টি লাইন দেখাতে চান তা এখানে লিখুন */
+    -webkit-box-orient: vertical;
+    overflow-y: hidden; /* স্ক্রলবার চিরতরে বন্ধ করার জন্য */
+    text-overflow: ellipsis; /* শেষে ... দেখানোর জন্য */
+    margin: 10px 0;
+    white-space: normal;
+    line-height: 1.5;
+    height: 6em; /* (line-height * line-clamp) অনুযায়ী উচ্চতা */
+    cursor: pointer;
+    word-break: break-word;
+}
+.modal-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    width: 60%;
+    max-height: 80vh;   /* ⭐ screen height এর 80% */
+    overflow-y: auto;   /* ⭐ scroll enable */
+    border-radius: 10px;
+}
+#modalBody {
+    margin-top: 10px;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+.modal-content {
+    scroll-behavior: smooth;
+}
+.format-toolbar {
+    display: none;
+    background: #fff;
+    border:1px solid #dfe1e5;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin-bottom: 10px;
+    gap: 10px;
+    width: fit-content;
+    position: relative;
+}
+
+.format-toolbar button {
+    border: none;
+    background: #f1f3f4;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.format-toolbar button:hover {
+    background: #e0e0e0;
+}
+
+
+/* কালার মেনুর মূল কন্টেইনার */
+.color-menu {
+    display: none; /* শুরুতে হাইড থাকবে */
+    gap: 8px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    bottom: 50px; /* আইকন থেকে ওপরে পজিশন */
+    z-index: 100;
+    border: 1px solid #e0e0e0;
+}
+
+/* প্রতিটি কালার সার্কেল */
+.color-option {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+    border-color: #999;
+}
+.color-option[data-color="#ffffff"]{
+    border: 1px solid #aaa;
+}
+/* আলাদা আলাদা কালার ক্লাস */
+.bg-white  { background-color: #ffffff; }
+.bg-Soft_Blue   { background-color: #d0e7ff; }
+.bg-mint_green  { background-color: #d4f8e8; }
+.bg-Peach { background-color: #ffe5d9; }
+.bg-Lavender { background-color: #f3e5f5; }
+.bg-Soft_Yellow { background-color: #fff9c4; }
+
+
+/* ইমেজ প্রিভিউ কন্টেইনার */
+.image-preview-container {
+   /* width:  100%;
+    max-height: 30px;
+    margin-bottom: 5px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;*/
+    width:100%;
+margin-top:10px;
+}
+.image-preview-container img{
+width:100%;
+height:auto;
+border-radius:8px;
+display:block;
+}
+.image-preview-container.has-image {
+    display: block !important;
+    width: 80%;
+    margin-bottom: 15px;
+    z-index: 1;
+   
+}
+
+
+.image-preview-container:focus {
+    outline: 2px solid #4285f4; /* সিলেক্ট করলে নীল বর্ডার দেখাবে */
+    border-radius: 8px;
+    outline-offset: 2px;
+    background-color: rgba(66, 133, 244, 0.1);
+}
+/* প্রিভিউ ইমেজ স্টাইল */
+.preview-img {
+    width: 70%;
+    height: auto;
+    cursor: pointer;
+    max-height: 800px;
+    object-fit: contain; /* ছবি কাটবে না */
+}
+
+/* হিডেন ফাইল ইনপুট (যাতে এটি দেখা না যায়) */
+.hidden-file-input {
+    display: none;
+}
+
+/* ইমেজ রিমুভ বাটন (ঐচ্ছিক) */
+.remove-img-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+
+
+.left-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.right-sidebar {
+    background: linear-gradient(135deg, #0e4260, #6a157f);
+   
+    color: white;
+    padding: 20px;
+    margin-left: 10px;
+    border-radius: 12px;
+    position: sticky;
+    top: 20px;
+}
+.notes-layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* Left বড়, Right ছোট */
+    gap: 40px;
+    margin: 0 auto;      /* center */
+    padding: 0 30px;
+}
+@media (max-width: 768px) {
+    .notes-layout {
+        grid-template-columns: 1fr; /* এক কলাম হয়ে যাবে */
+    }
+}
+
+
+
+
+
+/* More menu */
+.more-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 30px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.more-menu div {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.more-menu div:hover {
+    background: #f1f1f1;
+}
+
+#filterIcon{
+cursor:pointer;
+font-size:18px;
+}
+
+#titleFilter{
+display:none;
+padding:5px;
+border-radius:5px;
+}
+/* PDF Item Style */
+.pdf-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:8px 10px;
+    margin-bottom:8px;
+    /*background:#bf7ae9;*/
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+.pdf-item:hover{
+   background:#a87ad7; 
+}
+.pdf-item i{
+    color:red;
+    font-size:18px;
+}
+.pdf-left{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.pdf-delete{
+color:#ff4d4d;
+cursor:pointer;
+}
+
+.pdf-delete:hover{
+color:red;
+}
+
+
+/* Notice Section Background */
+#add-notice{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:80vh;
+   /* background: #ffffff*/
+}
+
+
+/* Notice Card */
+
+.notice-container{
+background:rgb(137, 220, 220,0.7);;
+padding:30px;
+width:420px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+.notice-container:focus{
+    border-color:#4f46e5;
+    outline:none;
+}
+
+/* Heading */
+
+.notice-container h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+
+/* Form Group */
+
+.form-group{
+    margin-bottom:18px;
+}
+
+
+/* Label */
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#555;
+}
+
+
+/* Input */
+
+.form-group input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+
+/* Textarea */
+
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    height:110px;
+    resize:none;
+}
+
+
+/* Focus Effect */
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#4f46e5;
+    outline:none;
+}
+
+
+/* Button */
+
+.notice-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#4f46e5;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+
+/* Button Hover */
+
+.notice-btn:hover{
+    background:#3730a3;
+    transform:translateY(-2px);
+}
+
+.assignment-container{
+background:rgb(137, 220, 220,0.7);;
+padding:30px;
+width:420px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+.assignment-btn{
+background:#2563eb;
+color:white;
+padding:12px;
+border:none;
+border-radius:6px;
+font-size:16px;
+width:100%;
+cursor:pointer;
+transition:0.3s;
+}
+
+.assignment-btn:hover{
+background:#3730a3;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+
+    margin-top: 20px;
+}
+.notice-card {
+    background: white;
+    padding: 15px;
+    border-left: 5px solid #007bff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.notice-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.notice-card p {
+    color: #555;
+}
+.notice-card small {
+    display: block;
+    margin-top: 10px;
+    color: gray;
+    font-size: 13px;
+}
+.assignment-card {
+    background: white;
+    padding: 15px;
+    border-left: 5px solid #28a745;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+   
+}
+.assignment-card h3{
+    text-align:center;
+    margin-top:5px;
+}
+.assignment-card img {
+    margin-top: 10px;
+    max-width: 100%;
+    border-radius: 6px;
+}
+.pdf-card {
+    background: white;
+    padding: 15px;
+    border-left: 5px solid #ffc107;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.pdf-card a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.pdf-card a:hover {
+    background: #0056b3;
+}

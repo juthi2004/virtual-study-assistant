@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Study Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="register-body">
+    <div class="register-card">
+        <h2>Study Assistant Registration</h2>
+      
+      <form action="/register" method="post" >
+
+<input type="text" name="username" placeholder="Username" autocomplete="off" required>
+<input type="password" name="password" placeholder="Password" autocomplete="off" required>
+
+<select name="dept" onchange="generateBatch()" id="dept" required>
+    <option value="">Select Dept</option>
+    <option value="CSE">CSE</option>
+    <option value="EEE">EEE</option>
+     <option value="ME">ME</option>
+     <option value="ICT">ICT</option>
+    <option value="TE">TE</option>
+   <option value="CPS">CPS</option>
+    <option value="BGE">BGE</option>
+    <option value="BMB">BMB</option>
+    <option value="CHE">CHE</option>
+    <option value="ECO">ECO</option>
+    <option value="Math">Math</option>
+</select>
+
+<select name="batch" id="batch" required>
+    <option value="">Select Batch</option>
+</select>
+
+<button type="submit" class="register-btn">Register</button>
+
+</form>
+    </div>
+    <script src="/script.js"></script>
+</body>
+</html>

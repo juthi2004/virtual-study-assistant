@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Study Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <h2>Study Assistant Login</h2>
+       <form th:action="@{/login}" method="POST" autocomplete="off">
+         <input type="text" style="display:none">
+    <input type="password" style="display:none">
+    <input type="text" name="username" placeholder="Username" autocomplete="off" required>
+    <input type="password" name="password" placeholder="Password" autocomplete="new-username" required>
+
+
+           <button type="submit" class="login-btn">Login</button>
+        </form>
+        <p id="errorMsg" style="color: red; display: none;">Invalid credentials!</p>
+<p>Don't have an account? 
+    <a href="/register">Register here</a>
+</p>
+    </div>
+    <script src="/script.js"></script>
+</body>
+</html>
